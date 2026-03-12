@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="col-md-6">
+        <a href="/home" class="text-decoration-none mb-3 d-inline-block text-muted">
+            <i class="fas fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
+    </div>
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Yo'nalishni tanlang</h2>
+        <p class="text-muted">Sizga qaysi soha bo'yicha yordam kerak?</p>
+    </div>
+
+    <div class="row g-4">
+        {% for service in services_list %}
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 text-center p-4 h-100">
+                <div class="mx-auto mb-3 bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                    <i class="fas fa-hand-holding-medical fa-2x text-primary"></i>
+                </div>
+                <h4 class="fw-bold text-dark">{{ service.name }}</h4>
+                <p class="text-muted small">Ushbu yo'nalish bo'yicha mutaxassislarimiz mavjud.</p>
+                <a href="/doctors_list/{{ service.id }}" class="btn btn-outline-primary rounded-pill stretched-link">
+                    Tanlash
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

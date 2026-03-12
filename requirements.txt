@@ -1,0 +1,6 @@
+django
+pillow
+drf-yasg
+django-bootstrap-v5
+djangorestframework
+djangorestframework-simplejwt

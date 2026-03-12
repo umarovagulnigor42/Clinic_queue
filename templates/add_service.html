@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <a href="/admin_page" class="text-decoration-none mb-3 d-inline-block text-muted">
+                <i class="fas fa-arrow-left me-1"></i> Orqaga qaytish
+            </a>
+            <div class="card border-0 shadow-sm p-5 rounded-4 bg-white border-top border-primary border-4">
+                <h3 class="fw-bold mb-4">Yangi xizmat yaratish</h3>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Bo'lim nomi</label>
+                        <input type="text" class="form-control rounded-3 p-3 shadow-none" name="name" placeholder="Masalan: Pediatriya">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-uppercase">Tavsif (Description)</label>
+                        <textarea class="form-control rounded-3 p-3 shadow-none" rows="4" placeholder="Ushbu bo'lim haqida ma'lumot..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary w-100 py-3 rounded-pill fw-bold shadow">Xizmatni aktivlashtirish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

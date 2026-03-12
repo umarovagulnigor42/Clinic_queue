@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+        background-color: #f0f7ff;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .admin-queue-section { padding: 50px 0; }
+
+    /* Page Header */
+    .header-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+    }
+
+    .title-main { font-weight: 800; color: #0f172a; font-size: 2.2rem; letter-spacing: -1px; }
+
+    /* Table Card */
+    .glass-table-card {
+        background: white;
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 15px;
+    }
+
+    .modern-table thead th {
+        color: #94a3b8;
+        font-weight: 800;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0 25px;
+        border: none;
+    }
+
+    .queue-row {
+        background: #ffffff;
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s ease;
+    }
+
+    .queue-row:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.05);
+        border-color: #3b82f6;
+    }
+
+    .queue-row td {
+        padding: 20px 25px;
+        vertical-align: middle;
+        background: white;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Burchaklarni aylantirish */
+    .queue-row td:first-child { border-left: 1px solid #f1f5f9; border-top-left-radius: 20px; border-bottom-left-radius: 20px; }
+    .queue-row td:last-child { border-right: 1px solid #f1f5f9; border-top-right-radius: 20px; border-bottom-right-radius: 20px; }
+
+    /* Elementlar stili */
+    .q-number {
+        width: 45px; height: 45px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1.1rem;
+    }
+
+    .doctor-badge {
+        background: #f0fdf4;
+        color: #16a34a;
+        padding: 6px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .patient-name-text { font-weight: 700; color: #1e293b; font-size: 1.05rem; }
+
+    .btn-back-admin {
+        background: white;
+        color: #1e293b;
+        border: 1px solid #e2e8f0;
+        padding: 10px 22px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .btn-back-admin:hover { background: #f8fafc; color: #2563eb; border-color: #2563eb; }
+</style>
+
+<div class="container admin-queue-section">
+    <div class="header-box">
+        <div>
+            <h1 class="title-main m-0">Barcha Navbatlar</h1>
+            <p class="text-muted m-0">Hozirda kutayotgan bemorlar ro'yxati</p>
+        </div>
+        <a href="/admin_page/" class="btn-back-admin shadow-sm">
+            <i class="fas fa-chevron-left me-2"></i> Orqaga qaytish
+        </a>
+    </div>
+
+    <div class="glass-table-card">
+        <table class="modern-table">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">№</th>
+                    <th style="width: 40%;">Bemorning F.I.SH</th>
+                    <th style="width: 30%;">Shifokor</th>
+                    <th style="width: 30%;">Xizmat Turi</th>
+                    <th style="width: 20%; text-align: right;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for q in queues %}
+                <tr class="queue-row">
+                    <td>
+                        <div class="q-number">{{ q.number }}</div>
+                    </td>
+                    <td>
+                        <div class="patient-name-text">{{ q.client.username }}</div>
+                        <small class="text-muted"><i class="far fa-clock me-1"></i> {{ q.created_at|date:"H:i" }}</small>
+                    </td>
+                    <td>
+                        <div class="doctor-badge">
+                            <i class="fas fa-user-md"></i>
+                            {{ q.doctor.f_name }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="service-badge"> 
+                            {{ q.doctor.service }}
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        <span class="badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold" style="font-size: 0.7rem;">
+                           <i class="fas fa-spinner fa-spin me-1"></i> KUTMOQDA
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-5">
+                        <div class="opacity-50">
+                            <i class="fas fa-clipboard-list fa-4x mb-3"></i>
+                            <h4>Hozircha hech kim navbatda yo'q</h4>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

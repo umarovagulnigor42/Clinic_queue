@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Google Fonts: Jakarta Sans */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+        background-color: #f8fafc;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+    }
+
+    .container-custom {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    /* Asosiy Oq Panel */
+    .premium-panel {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+        border: 1px solid #f1f5f9;
+    }
+
+    /* Jadval qatorlari */
+    .service-row {
+        background: #ffffff;
+        border: 1px solid #f1f5f9;
+        border-radius: 20px;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .service-row:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+        border-color: #cbd5e1;
+    }
+
+    /* ID belgisi */
+    .id-pill {
+        background: #f1f5f9;
+        color: #64748b;
+        padding: 4px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.85rem;
+    }
+
+    /* Xizmat ikonka qutisi */
+    .service-icon-box {
+        width: 48px;
+        height: 48px;
+        background: #eff6ff;
+        color: #3b82f6;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    /* Kadrlar (Badge) */
+    .staff-badge {
+        background: #f0fdf4;
+        color: #16a34a;
+        padding: 6px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    /* Amallar tugmalari */
+    .action-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        border: none;
+        text-decoration: none !important;
+    }
+
+    .btn-edit-lite { background: #fefce8; color: #ca8a04; }
+    .btn-delete-lite { background: #fff1f2; color: #e11d48; }
+
+    .btn-edit-lite:hover { background: #ca8a04; color: white; }
+    .btn-delete-lite:hover { background: #e11d48; color: white; }
+
+    /* Orqaga tugmasi */
+    .back-link {
+        color: #64748b;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+    }
+
+    .back-link:hover {
+        color: #1e293b;
+        transform: translateX(-4px);
+    }
+</style>
+
+<div class="container container-custom">
+    <div class="premium-panel">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 mb-5">
+            <div>
+                <a href="/admin_page" class="back-link mb-3">
+                    <i class="fas fa-chevron-left"></i> Boshqaruvga qaytish
+                </a>
+                <h2 class="fw-bold m-0" style="letter-spacing: -1px; color: #0f172a;">Tibbiy Xizmatlar</h2>
+                <p class="text-muted m-0">Klinika yo'nalishlarini tahrirlash va boshqarish</p>
+            </div>
+            <div>
+                <a href="/add_service" class="btn btn-dark px-4 py-2 fw-semibold shadow-sm" style="border-radius: 12px;">
+                    <i class="fas fa-plus me-2"></i> Yangi xizmat
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle" style="border-collapse: separate; border-spacing: 0 12px;">
+                <thead>
+                    <tr class="text-muted small text-uppercase fw-bold" style="letter-spacing: 1px;">
+                        <th class="ps-4 border-0">ID</th>
+                        <th class="border-0">Yo'nalish nomi</th>
+                        <th class="border-0">Mutaxassislar</th>
+                        <th class="text-end pe-4 border-0">Amallar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services_list %}
+                    <tr class="service-row shadow-sm">
+                        <td class="ps-4">
+                            <span class="id-pill">#{{ service.id }}</span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="service-icon-box">
+                                    <i class="fas fa-notes-medical"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark" style="font-size: 1.05rem;">{{ service.name }}</div>
+                                    <div class="text-muted small">Tibbiy yo'nalish</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="staff-badge">
+                                <i class="fas fa-user-doctor"></i> {{ service.doctor_set.count }} ta shifokor
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/service/update/{{service.id}}" class="action-btn btn-primary" title="Tahrirlash">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                
+                                <form action="/service/delete/{{service.id}}" method="POST" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="action-btn btn-delete-lite" 
+                                            onclick="return confirm('Haqiqatan ham bu xizmatni o\'chirmoqchimisiz?')" title="O'chirish">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <div class="py-5 opacity-50">
+                                <i class="fas fa-briefcase-medical fa-4x text-muted mb-4"></i>
+                                <h4 class="fw-bold">Hozircha xizmatlar yo'q</h4>
+                                <p>Yangi xizmat qo'shish tugmasini bosing</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

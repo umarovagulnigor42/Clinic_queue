@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card-body p-4 p-md-5">
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="mb-4">
+            <label class="form-label fw-bold small text-muted text-uppercase">Ism Familiya</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0 rounded-start-4">
+                    <i class="fas fa-user-md text-warning"></i>
+                </span>
+                <input type="text" name="f_name" value="{{ doctor.f_name }}" 
+                       class="form-control bg-light border-0 p-3 rounded-end-4 shadow-none" required>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold small text-muted text-uppercase">Yo'nalish / Bo'lim</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0 rounded-start-4">
+                    <i class="fas fa-stethoscope text-warning"></i>
+                </span>
+                <select name="service" class="form-select bg-light border-0 p-3 rounded-end-4 shadow-none" required>
+                    {% for s in services_list %}
+                        <option value="{{ s.id }}" {% if s.id == doctor.service.id %}selected{% endif %}>
+                            {{ s.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold small text-muted text-uppercase">Ish tajribasi (yil)</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light border-0 rounded-start-4">
+                    <i class="fas fa-award text-warning"></i>
+                </span>
+                <input type="number" name="experience" value="{{ doctor.experience }}" 
+                       class="form-control bg-light border-0 p-3 rounded-end-4 shadow-none" required>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-warning py-3 rounded-pill fw-bold shadow-sm text-dark">
+                <i class="fas fa-save me-2"></i>O'zgarishlarni saqlash
+            </button>
+            <a href="/admin_page" class="btn btn-light py-3 rounded-pill fw-bold border">
+                Bekor qilish
+            </a>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<style>
+body { background-color: #f8f9fa; }
+.card { transition: all 0.3s ease; }
+.form-control:focus, .form-select:focus {
+background-color: #fff !important;
+box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.2) !important;
+border: 1px solid #ffc107 !important;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <a href="/admin_page" class="text-decoration-none mb-3 d-inline-block text-muted">
+                <i class="fas fa-arrow-left me-1"></i> Orqaga qaytish
+            </a>
+            <div class="card border-0 shadow-sm p-5 rounded-4 bg-white">
+                <h3 class="fw-bold mb-4">Yangi doktor qo'shish</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Ism Familiya</label>
+                        <input type="text" name="f_name" class="form-control rounded-3 p-3 shadow-none" placeholder="Masalan: Dr. Alisher Vahobov">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Username</label>
+                        <input type="text" name="username" class="form-control rounded-3 p-3 shadow-none" placeholder="Username kiriting:">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Parol</label>
+                        <input type="text" name="password" class="form-control rounded-3 p-3 shadow-none" placeholder="Parol kiriting:">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Mutaxassislik</label>
+                        <select name="service" class="form-select rounded-3 p-3 shadow-none">
+                            {% for i in services_list %}
+                            <option value="{{i.id}}">{{ i.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Tajriba</label>
+                        <input type="number" name="experience" class="form-control rounded-3 p-3 shadow-none" placeholder="Masalan: 5 yil">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow">Bazaga saqlash</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+        background-color: #f0f7ff; /* Skrinshotingizdagi och ko'k fon */
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .dashboard-wrapper { padding: 50px 0; }
+
+    /* Sarlavha stili */
+    .dashboard-title { font-weight: 800; color: #0f172a; letter-spacing: -1px; }
+    .dashboard-subtitle { color: #64748b; font-weight: 500; }
+
+    /* Asosiy Karta Stili */
+    .stat-link { text-decoration: none !important; color: inherit; display: block; }
+    
+    .card-modern {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .card-modern:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
+        border-color: #3b82f6;
+    }
+
+    /* Maxsus Binafsha Karta (Navbatlar uchun) */
+    .card-purple {
+        background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+        color: white;
+        border: none;
+    }
+
+    /* Ikonka qutilari */
+    .icon-circle {
+        width: 54px; height: 54px;
+        border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+    .icon-blue { background: #eff6ff; color: #3b82f6; }
+    .icon-cyan { background: #ecfeff; color: #0891b2; }
+    .icon-glass { background: rgba(255, 255, 255, 0.2); color: white; }
+
+    /* Raqamlar */
+    .stat-num { font-size: 2.8rem; font-weight: 800; color: #1e293b; line-height: 1; }
+    .card-purple .stat-num { color: white; }
+    .stat-txt { font-weight: 600; color: #64748b; font-size: 0.95rem; }
+    .card-purple .stat-txt { color: rgba(255, 255, 255, 0.8); }
+
+    /* Badgelar */
+    .tag {
+        position: absolute; bottom: 25px; right: 25px;
+        padding: 5px 14px; border-radius: 12px;
+        font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    }
+    .tag-active { background: #dcfce7; color: #16a34a; }
+    .tag-available { background: #cffafe; color: #0891b2; }
+
+    /* Tugmalar */
+    .btn-nav {
+        border-radius: 16px; padding: 12px 24px;
+        font-weight: 600; transition: 0.3s;
+        display: inline-flex; align-items: center; gap: 8px;
+        border: none; text-decoration: none;
+    }
+    .btn-primary-med { background: #2563eb; color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    .btn-white-med { background: white; color: #1e293b; border: 1px solid #e2e8f0; }
+    .btn-nav:hover { transform: scale(1.05); opacity: 0.9; color: inherit; }
+
+    /* Logout tugmasi skrinshotingizdagidek */
+    .btn-logout-top {
+        padding: 10px 20px; border-radius: 50px;
+        border: 1px solid #fee2e2; color: #ef4444;
+        font-weight: 600; text-decoration: none;
+        transition: 0.3s;
+    }
+    .btn-logout-top:hover { background: #ef4444; color: white; }
+</style>
+
+<div class="container dashboard-wrapper">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 mb-5">
+        <div>
+            <h1 class="dashboard-title m-0">Boshqaruv Paneli</h1>
+            <p class="dashboard-subtitle m-0">Tizim holati va tezkor amallar</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="/add_doctor" class="btn-nav btn-white-med">
+                <i class="fas fa-user-md text-primary"></i> Doktor
+            </a>
+            <a href="/add_service" class="btn-nav btn-primary-med">
+                <i class="fas fa-plus"></i> Yangi xizmat
+            </a>
+            <a href="/logout" class="btn-logout-top">Tizimdan chiqish</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="/doctors/list" class="stat-link">
+                <div class="card-modern">
+                    <div class="icon-circle icon-blue"><i class="fas fa-user-doctor"></i></div>
+                    <div class="stat-txt">Doktorlar</div>
+                    <div class="stat-num">{{ doctors.count }}</div>
+                    <span class="tag tag-active">Faol</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/service/list" class="stat-link">
+                <div class="card-modern">
+                    <div class="icon-circle icon-cyan"><i class="fas fa-briefcase-medical"></i></div>
+                    <div class="stat-txt">Xizmatlar</div>
+                    <div class="stat-num">{{ services.count }}</div>
+                    <span class="tag tag-available">Mavjud</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/total_queues" class="stat-link">
+                <div class="card-modern card-purple">
+                    <div class="icon-circle icon-glass"><i class="fas fa-clock-rotate-left"></i></div>
+                    <div class="stat-txt">Navbatlar</div>
+                    <div class="stat-num">{{ queue.count }}</div>
+                    <i class="fas fa-chart-line position-absolute" style="bottom: 20px; right: 25px; font-size: 2.2rem; opacity: 0.2;"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

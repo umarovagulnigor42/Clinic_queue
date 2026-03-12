@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    /* Google Fonts: Jakarta Sans */
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+        background-color: #f8fafc; /* Toza va och fon */
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #1e293b;
+    }
+
+    .main-wrapper {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    /* Asosiy Premium Panel */
+    .doctor-panel {
+        background: #ffffff;
+        border-radius: 32px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+        border: 1px solid #f1f5f9;
+    }
+
+    /* Shifokor kartasi (qator) */
+    .doctor-row {
+        background: #ffffff;
+        border: 1px solid #f1f5f9;
+        border-radius: 20px;
+        margin-bottom: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .doctor-row:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+        border-color: #e2e8f0;
+    }
+
+    /* Shifokor belgisi (Avatar o'rniga) */
+    .doc-icon-box {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Mutaxassislik (Specialty) Badge */
+    .spec-badge {
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 6px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid rgba(79, 70, 229, 0.1);
+    }
+
+    /* Tajriba (Experience) Pill */
+    .exp-chip {
+        background: #f0fdf4;
+        color: #16a34a;
+        padding: 4px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    /* Action tugmalari - Minimalist */
+    .btn-circle-edit {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #fffbeb;
+        color: #d97706;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        border: none;
+    }
+
+    .btn-circle-delete {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #fff1f2;
+        color: #e11d48;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+        border: none;
+    }
+
+    .btn-circle-edit:hover { background: #d97706; color: white; }
+    .btn-circle-delete:hover { background: #e11d48; color: white; transform: scale(1.1); }
+
+    /* Orqaga qaytish */
+    .back-nav {
+        color: #64748b;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+        margin-bottom: 1.5rem;
+    }
+
+    .back-nav:hover { color: #1e293b; transform: translateX(-4px); }
+
+</style>
+
+<div class="container main-wrapper">
+    <div class="doctor-panel">
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 mb-5">
+            <div>
+                <a href="/admin_page" class="back-nav">
+                    <i class="fas fa-arrow-left"></i> Bosh sahifaga qaytish
+                </a>
+                <h2 class="fw-bold m-0" style="letter-spacing: -1.2px; color: #0f172a; font-size: 2rem;">Shifokorlar Jamoasi</h2>
+                <p class="text-muted m-0">Klinikaning barcha faol mutaxassislari boshqaruvi</p>
+            </div>
+            <div>
+                <a href="/add_doctor" class="btn btn-primary px-4 py-2 fw-bold shadow-sm" style="border-radius: 14px;">
+                    <i class="fas fa-plus-circle me-2"></i> Yangi shifokor
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table align-middle" style="border-collapse: separate; border-spacing: 0 12px;">
+                <thead>
+                    <tr class="text-muted small text-uppercase fw-bold" style="letter-spacing: 1px;">
+                        <th class="ps-4 border-0">Mutaxassis</th>
+                        <th class="border-0">Yo'nalishi</th>
+                        <th class="border-0">Navbatdagi bemorlar</th>
+                        <th class="border-0">Tajriba</th>
+                        <th class="text-end pe-4 border-0">Boshqaruv</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors_list %}
+                    <tr class="doctor-row shadow-sm">
+                        <td class="ps-4 py-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="doc-icon-box">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark fs-5 mb-0" style="line-height: 1.2;">{{ doctor.f_name }}</div>
+                                    <div class="text-muted small">ID: #DOC-{{ doctor.id }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="spec-badge">
+                                <i class="fas fa-stethoscope"></i> {{ doctor.service.name }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="exp-chip">{{ doctor.get_waiting_count }} ta bemor</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="exp-chip">{{ doctor.experience }} yil</span>
+                            </div>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a href="/doctor/update/{{doctor.id}}" class="btn btn-outline-primary" title="Tahrirlash">
+                                    <i class="fas fa-pen-nib"></i>
+                                </a>
+                                
+                                <form action="/doctor/delete/{{doctor.id}}" method="POST" class="d-inline">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-circle-delete" 
+                                            onclick="return confirm('Haqiqatan ham bu shifokorni o\'chirmoqchimisiz?')" title="O'chirish">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5">
+                            <div class="py-5">
+                                <i class="fas fa-user-slash fa-4x text-light mb-4"></i>
+                                <h4 class="text-muted fw-bold">Hech kim topilmadi</h4>
+                                <p class="text-muted">Hozircha shifokorlar ro'yxati bo'sh.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

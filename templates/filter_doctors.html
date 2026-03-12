@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-8">
+            <h2 class="display-6 fw-bold text-dark mb-0">Mutaxassislar</h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/services/" class="text-decoration-none">Xizmatlar</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Shifokorlar ro'yxati</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+            <span class="badge bg-light text-dark p-2 border">
+                <i class="far fa-calendar-alt me-1 text-primary"></i> 31-Yanvar, 2026
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for doctor in doctors %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-lg rounded-5 h-100 doctor-card position-relative overflow-hidden">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start justify-content-between mb-4">
+                        <div class="p-3 bg-primary bg-opacity-10 rounded-4">
+                            <i class="fas fa-user-md fa-3x text-primary"></i>
+                        </div>
+                        <div class="text-end">
+                            <span class="d-block text-muted small">ID: #00{{ doctor.id }}</span>
+                            <span class="badge rounded-pill bg-success px-3">Onlayn</span>
+                        </div>
+                    </div>
+
+                    <h4 class="fw-bold mb-1">Dr. {{ doctor.f_name }}</h4>
+                    <p class="text-primary fw-medium mb-4">{{ doctor.service.name }}</p>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-6">
+                            <div class="border rounded-4 p-2 text-center">
+                                <small class="text-muted d-block">Navbatdagilar</small>
+                                <span class="fw-bold text-dark">{{ doctor.get_waiting_count }} ta</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded-4 p-2 text-center">
+                                <small class="text-muted d-block">Tajriba</small>
+                                <span class="fw-bold text-dark">{{doctor.experience}} yil</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="/take_queue/{{ doctor.id }}/" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold shadow">
+                            <i class="fas fa-ticket-alt me-2"></i> Navbat olish
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="position-absolute bottom-0 end-0 p-2 opacity-25">
+                    <i class="fas fa-heartbeat fa-4x text-primary"></i>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="alert alert-light border shadow-sm rounded-4 p-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">Bu bo'limda shifokorlar topilmadi</h4>
+                <a href="/services/" class="btn btn-primary mt-3 rounded-pill px-4">Ortga qaytish</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .doctor-card {
+        transition: all 0.3s ease;
+        background: linear-gradient(145deg, #ffffff, #f8faff);
+    }
+    .doctor-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+    }
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #004dc1);
+        border: none;
+    }
+</style>
+{% endblock %}

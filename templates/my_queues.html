@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="col-md-6">
+        <a href="/home" class="text-decoration-none mb-3 d-inline-block text-muted">
+            <i class="fas fa-arrow-left me-1"></i> Orqaga qaytish
+        </a>
+    </div>
+    <div class="mb-5">
+        <h4 class="fw-bold text-dark mb-4">
+            <i class="fas fa-ticket-alt text-primary me-2"></i> Kutilayotgan navbatlar
+        </h4>
+        <div class="row g-4">
+            {% for i in user_queues %}
+                {% if i.status == 'waiting' %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden border-top border-primary border-4">
+                        <div class="card-body p-4 text-center">
+                            <p class="text-muted small text-uppercase mb-1">Sizning raqamingiz</p>
+                            <h2 class="display-4 fw-bold text-primary">#{{ i.number }}</h2>
+                            <hr class="dashed">
+                            <p class="mb-1"><strong>Shifokor:</strong> {{ i.doctor.f_name }}</p>
+                            <span class="badge bg-warning text-dark rounded-pill">Kutilmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% empty %}
+                <p class="text-muted ms-3">Hozircha faol navbatlaringiz yo'q.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h5 class="fw-bold text-muted mb-3">
+            <i class="fas fa-history me-2"></i> Avvalgi ko'riklar tarixi
+        </h5>
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="list-group list-group-flush">
+                {% for i in user_queues %}
+                    {% if i.status == 'done' %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center p-3 opacity-75">
+                        <div>
+                            <span class="fw-bold d-block">{{ i.doctor.f_name }}</span>
+                            <small class="text-muted">{{ i.created_at|date:"d.m.Y, H:i" }}</small>
+                        </div>
+                        <span class="badge bg-light text-success border border-success rounded-pill">
+                            <i class="fas fa-check me-1"></i> Bajarildi
+                        </span>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+                <div class="ticket-card shadow-lg bg-white position-relative overflow-hidden">
+                    
+                    <div class="ticket-header text-center p-4">
+                        <div class="brand-logo mb-2">
+                            <i class="fas fa-heartbeat fa-2x text-danger"></i>
+                            <h5 class="fw-bold text-uppercase mt-2 mb-0">MedQueue Clinic</h5>
+                        </div>
+                        <div class="status-badge small px-3 py-1 rounded-pill bg-success text-white d-inline-block">
+                            <i class="fas fa-check-circle me-1"></i> Band qilindi
+                        </div>
+                    </div>
+                    {% for queue in user_queues %}
+    
+                    <div class="ticket-body text-center p-4">
+                        <p class="text-muted text-uppercase mb-1" style="letter-spacing: 2px;">Sizning navbatingiz</p>
+                        <h1 class="display-1 fw-bold text-dark mb-0">#{{ queue.number }}</h1>
+                        
+                        <div class="dashed-line my-4"></div>
+    
+                        <div class="current-info p-3 mb-4 rounded-4" style="background-color: #fff9db; border: 1px dashed #fcc419;">
+                            <p class="text-muted small mb-1 text-uppercase">Hozir qabulda:</p>
+                            <h3 class="fw-bold text-dark mb-0">#{{ current_number }}</h3>
+                        </div>
+    
+                        <div class="info-grid text-start">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted small"><i class="fas fa-user-md me-2"></i>Shifokor:</span>
+                                <span class="fw-bold small">{{ queue.doctor.f_name }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted small"><i class="fas fa-stethoscope me-2"></i>Bo'lim:</span>
+                                <span class="fw-bold small">{{ queue.doctor.service.name }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted small"><i class="fas fa-info-circle me-2"></i>Holatingiz:</span>
+                                <span class="badge bg-primary rounded-pill">{{ queue.get_status_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+    
+                    <div class="ticket-footer p-4 text-center bg-light border-top border-2 border-dashed">
+                        <p class="small text-muted mb-0">Iltimos, navbatingizni monitor orqali kuzatib boring.</p>
+                    </div>
+    
+                    <div class="notch notch-left"></div>
+                    <div class="notch notch-right"></div>
+                </div>
+    
+                <div class="d-grid gap-2 mt-4 d-print-none">
+                    <a href="/home/" class="btn btn-outline-secondary btn-lg rounded-pill shadow-sm">
+                        <i class="fas fa-home me-2"></i>Bosh sahifaga qaytish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+<style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .ticket-card { border-radius: 2rem; position: relative; }
+        .dashed-line { border-top: 2px dashed #dee2e6; width: 100%; }
+        .notch {
+            position: absolute; width: 40px; height: 40px;
+            background-color: #f0f2f5; border-radius: 50%; top: 70%;
+        }
+        .notch-left { left: -20px; }
+        .notch-right { right: -20px; }
+        .bg-soft-success { background-color: #d3f9d8; color: #2b8a3e; }
+</style> -->
+
+{% endblock %}
